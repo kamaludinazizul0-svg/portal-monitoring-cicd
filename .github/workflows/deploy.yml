@@ -43,6 +43,11 @@ jobs:
           set net:reconnect-interval-base 3
           set net:timeout 30
           cls -la
-          mkdir /portal_cicd
-          bye
+          mirror -R --parallel=1 --only-newer --verbose \
+            --exclude ^\.git \
+            --exclude ^\.github \
+            --exclude ^public/ \
+            ./ ./portal_cicd
+          mirror -R --parallel=1 --only-newer --verbose \
+            ./public ./public_html
           EOF
