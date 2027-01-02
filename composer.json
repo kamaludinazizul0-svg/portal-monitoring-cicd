@@ -1,6 +1,6 @@
 {
-    "name": "cloud-uas/portal-monitoring-cicd",
-    "description": "Portal Monitoring Sistem Cloud & CI/CD berbasis PHP dengan deployment otomatis GitHub Actions via FTP ke Shared Hosting.",
+    "name": "cloud-uas/web-bisnis-cicd",
+    "description": "Aplikasi Web Bisnis NusaBean Roastery - Katalog & Pemesanan Kopi Spesialti Nusantara dengan CI/CD GitHub Actions via FTP",
     "type": "project",
     "license": "MIT",
     "require": {
