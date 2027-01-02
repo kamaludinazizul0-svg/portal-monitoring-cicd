@@ -1,3 +1,9 @@
+# LINK WEB:
+# https://azz-projek.fwh.is/
+#
+# LINK GITHUB:
+# https://github.com/kamaludinazizul0-svg/web-bisnis-cicd
+
 name: CI -> Deploy to My website in shared hosting
 on:
   push:
