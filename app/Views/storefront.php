@@ -9,7 +9,7 @@ $payload = json_encode(['store' => $storeInfo, 'products' => $products, 'categor
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title><?= $e((string) $storeInfo['brand']) ?> Roastery — Katalog Kopi Spesialti &amp; Suplai Kafe</title>
-<link rel="stylesheet" href="assets/style.css?v=2">
+<link rel="stylesheet" href="assets/style.css?v=3">
 </head>
 <body>
 <div class="promo-bar">
