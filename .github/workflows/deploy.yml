@@ -45,7 +45,7 @@ jobs:
           rm -f htdocs/index.html
           set cmd:fail-exit yes
           mkdir -p htdocs/portal_cicd
-          mirror -R --parallel=1 --only-newer --verbose \
+          mirror -R --parallel=1 --only-newer --no-perms --verbose \
             --exclude ^\.git \
             --exclude ^\.github \
             --exclude ^public/ \
@@ -54,7 +54,7 @@ jobs:
             --exclude \.docx$ \
             --exclude ^screenshots/ \
             ./ ./htdocs/portal_cicd
-          mirror -R --parallel=1 --only-newer --verbose \
+          mirror -R --parallel=1 --only-newer --no-perms --verbose \
             --exclude ^portal_cicd/ \
             ./public ./htdocs
           EOF
