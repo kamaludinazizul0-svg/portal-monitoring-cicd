@@ -43,8 +43,8 @@ jobs:
           set net:timeout 30
           rm -f htdocs/index2.html
           rm -f htdocs/index.html
-          set cmd:fail-exit yes
           mkdir -p htdocs/portal_cicd
+          set cmd:fail-exit yes
           mirror -R --parallel=1 --only-newer --no-perms --verbose \
             --exclude ^\.git \
             --exclude ^\.github \
