@@ -21,8 +21,8 @@ jobs:
 
       - name: Adjust public/index.php path for shared hosting
         run: |
-          sed -i "s|../vendor/autoload.php|../portal_cicd/vendor/autoload.php|g" public/index.php
-          sed -i "s|../app|../portal_cicd/app|g" public/index.php
+          sed -i "s|../vendor/autoload.php|./portal_cicd/vendor/autoload.php|g" public/index.php
+          sed -i "s|../app|./portal_cicd/app|g" public/index.php
 
       - name: Upload to server via FTP (lftp)
         env:
@@ -35,19 +35,26 @@ jobs:
           PORT="${FTP_PORT:-21}"
           lftp -u "$FTP_USERNAME","$FTP_PASSWORD" -p "$PORT" "$FTP_SERVER" << 'EOF'
           set dns:order "inet inet6"
-          set cmd:fail-exit yes
           set ftp:ssl-allow false
           set ftp:passive-mode true
           set ftp:fix-pasv-address true
           set net:max-retries 5
           set net:reconnect-interval-base 3
           set net:timeout 30
-          cls -la
+          rm -f htdocs/index2.html
+          rm -f htdocs/index.html
+          set cmd:fail-exit yes
+          mkdir -p htdocs/portal_cicd
           mirror -R --parallel=1 --only-newer --verbose \
             --exclude ^\.git \
             --exclude ^\.github \
             --exclude ^public/ \
-            ./ ./portal_cicd
+            --exclude ^tests/ \
+            --exclude \.md$ \
+            --exclude \.docx$ \
+            --exclude ^screenshots/ \
+            ./ ./htdocs/portal_cicd
           mirror -R --parallel=1 --only-newer --verbose \
-            ./public ./public_html
+            --exclude ^portal_cicd/ \
+            ./public ./htdocs
           EOF
